@@ -1,0 +1,114 @@
+# =====================================================================
+# ENTROPIA — .gitignore per progetto Unreal Engine 5.8
+# =====================================================================
+# ISTRUZIONI: rinomina questo file in esattamente ".gitignore"
+# (con il punto davanti, senza estensione) e mettilo nella cartella
+# radice del progetto, accanto a Entropia.uproject
+#
+# Regola d'oro: si versiona SOLO ciò che non può essere rigenerato.
+# Tutto ciò che l'editor o il compilatore ricostruiscono da solo
+# non entra nel repository.
+# =====================================================================
+
+
+# ---------------------------------------------------------------------
+# CARTELLE RIGENERABILI DI UNREAL — le quattro grandi esclusioni
+# ---------------------------------------------------------------------
+
+# Binaries: i .dll e .lib compilati dal tuo codice C++.
+# Si ricreano compilando. Pesano molto e cambiano a ogni build.
+Binaries/
+Plugins/*/Binaries/
+
+# Intermediate: file temporanei di compilazione e di importazione asset.
+# Puro scarto di lavorazione.
+Intermediate/
+Plugins/*/Intermediate/
+
+# DerivedDataCache: la cache delle versioni "cotte" degli asset
+# (shader compilati, mesh ottimizzate). Può arrivare a decine di GB.
+# Si rigenera da sola, lentamente, ma si rigenera.
+DerivedDataCache/
+
+# Saved: log, autosave, configurazioni locali, screenshot,
+# e — importante per noi — i salvataggi di gioco di test.
+# È roba della TUA macchina, non del progetto.
+Saved/
+
+# Build: artefatti di packaging.
+Build/*
+!Build/*/
+Build/*/**
+!Build/*/PakBlacklist*.txt
+
+
+# ---------------------------------------------------------------------
+# FILE DI PROGETTO DEGLI IDE — si rigenerano da .uproject
+# ---------------------------------------------------------------------
+# Con tasto destro su Entropia.uproject > "Generate Visual Studio
+# project files" ricrei tutto questo in dieci secondi.
+
+.vs/
+.idea/
+*.sln
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+*.xcodeproj
+*.xcworkspace
+.vsconfig
+
+
+# ---------------------------------------------------------------------
+# OGGETTI COMPILATI
+# ---------------------------------------------------------------------
+*.slo
+*.lo
+*.o
+*.obj
+*.gch
+*.pch
+*.so
+*.dylib
+*.dll
+*.lai
+*.la
+*.a
+*.lib
+*.exe
+*.out
+*.app
+*.ipa
+
+
+# ---------------------------------------------------------------------
+# DATI COSTRUITI DELLE MAPPE
+# ---------------------------------------------------------------------
+# I *_BuiltData.uasset contengono la luce precalcolata (lightmap).
+# ENTROPIA usa Lumen (illuminazione dinamica): non facciamo mai bake
+# della luce, quindi questi file sono rumore puro.
+# Se un giorno dovessi passare a lighting statico, RIMUOVI questa riga.
+*_BuiltData.uasset
+
+
+# ---------------------------------------------------------------------
+# ARTE SORGENTE PESANTE (opzionale)
+# ---------------------------------------------------------------------
+# Se un giorno terrai i .psd/.blend originali dentro al progetto,
+# valuta se versionarli qui (via LFS) o tenerli in un archivio a parte.
+# Per ora la cartella non esiste; la riga è innocua.
+SourceArt/**/*.png
+SourceArt/**/*.tga
+
+
+# ---------------------------------------------------------------------
+# SISTEMA OPERATIVO
+# ---------------------------------------------------------------------
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store

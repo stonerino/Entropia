@@ -1,0 +1,89 @@
+# =====================================================================
+# ENTROPIA — .gitattributes (configurazione Git LFS)
+# =====================================================================
+# ISTRUZIONI: rinomina questo file in esattamente ".gitattributes"
+# e mettilo nella cartella radice del progetto.
+#
+# ATTENZIONE, QUESTO È IL PUNTO PIÙ IMPORTANTE DI TUTTO T-M0.1:
+# questo file va committato PRIMA di aggiungere qualunque asset.
+# Git decide se un file va in LFS nel momento in cui lo aggiunge.
+# Se aggiungi un .uasset senza questo file già attivo, quel file
+# entra nella cronologia come blob Git normale — e resta lì per
+# sempre, gonfiando il repository, anche se lo cancelli dopo.
+#
+# COSA SIGNIFICA LA RIGA "filter=lfs diff=lfs merge=lfs -text":
+#   filter=lfs  → il contenuto vero va sul server LFS, nel repo
+#                 resta un "puntatore" di poche centinaia di byte
+#   diff=lfs    → non provare a mostrarmi un diff testuale
+#   merge=lfs   → non provare a fondere due versioni (impossibile
+#                 su un binario)
+#   -text       → non toccare i fine-riga (li corromperebbe)
+# =====================================================================
+
+
+# Normalizzazione dei fine-riga per i file di testo (codice, config).
+# Innocua per i binari, che sono protetti da "-text" più sotto.
+* text=auto
+
+
+# ---------------------------------------------------------------------
+# ASSET NATIVI UNREAL — il grosso del progetto
+# ---------------------------------------------------------------------
+*.uasset filter=lfs diff=lfs merge=lfs -text
+*.umap   filter=lfs diff=lfs merge=lfs -text
+*.upk    filter=lfs diff=lfs merge=lfs -text
+*.udk    filter=lfs diff=lfs merge=lfs -text
+
+
+# ---------------------------------------------------------------------
+# IMMAGINI E TEXTURE
+# ---------------------------------------------------------------------
+*.png  filter=lfs diff=lfs merge=lfs -text
+*.jpg  filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.tga  filter=lfs diff=lfs merge=lfs -text
+*.bmp  filter=lfs diff=lfs merge=lfs -text
+*.tif  filter=lfs diff=lfs merge=lfs -text
+*.tiff filter=lfs diff=lfs merge=lfs -text
+*.exr  filter=lfs diff=lfs merge=lfs -text
+*.hdr  filter=lfs diff=lfs merge=lfs -text
+*.psd  filter=lfs diff=lfs merge=lfs -text
+
+
+# ---------------------------------------------------------------------
+# AUDIO — territorio tuo, e pesa
+# ---------------------------------------------------------------------
+*.wav  filter=lfs diff=lfs merge=lfs -text
+*.aiff filter=lfs diff=lfs merge=lfs -text
+*.aif  filter=lfs diff=lfs merge=lfs -text
+*.mp3  filter=lfs diff=lfs merge=lfs -text
+*.ogg  filter=lfs diff=lfs merge=lfs -text
+*.flac filter=lfs diff=lfs merge=lfs -text
+
+
+# ---------------------------------------------------------------------
+# MODELLI 3D E ANIMAZIONI
+# ---------------------------------------------------------------------
+*.fbx   filter=lfs diff=lfs merge=lfs -text
+*.obj   filter=lfs diff=lfs merge=lfs -text
+*.abc   filter=lfs diff=lfs merge=lfs -text
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.3ds   filter=lfs diff=lfs merge=lfs -text
+
+
+# ---------------------------------------------------------------------
+# VIDEO — le demo di milestone (§6.4 del piano) NON vanno nel repo,
+# ma se un giorno servisse un video in-game, è coperto.
+# ---------------------------------------------------------------------
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.mov filter=lfs diff=lfs merge=lfs -text
+*.avi filter=lfs diff=lfs merge=lfs -text
+
+
+# ---------------------------------------------------------------------
+# FONT E ALTRI BINARI
+# ---------------------------------------------------------------------
+*.ttf filter=lfs diff=lfs merge=lfs -text
+*.otf filter=lfs diff=lfs merge=lfs -text
+*.zip filter=lfs diff=lfs merge=lfs -text
+*.7z  filter=lfs diff=lfs merge=lfs -text
